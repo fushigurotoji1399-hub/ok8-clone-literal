@@ -2,3 +2,5 @@ node_modules/
 meta/
 raw/*.png
 raw/*.json
+
+.vercel
