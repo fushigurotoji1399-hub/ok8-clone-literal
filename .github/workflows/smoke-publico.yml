@@ -1,0 +1,39 @@
+name: Smoke publico
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx --yes playwright@1.65.2 install chromium
+      - name: Aguardar a producao publica
+        run: |
+          for attempt in $(seq 1 18); do
+            if curl -fsS --max-time 10 https://clone-livid-seven.vercel.app/manifest.json \
+              | grep -F "\"commit\": \"$GITHUB_SHA\"" >/dev/null; then
+              exit 0
+            fi
+            sleep 8
+          done
+          exit 1
+      - run: npm run smoke:public -- https://clone-livid-seven.vercel.app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-publico
+          path: meta/public
+          if-no-files-found: ignore

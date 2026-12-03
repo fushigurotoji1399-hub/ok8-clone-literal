@@ -207,6 +207,7 @@ await buildPage('mobile-home.html', 'home/index.html', true);
 
 await writeFile(path.join(SITE, 'manifest.json'), JSON.stringify({
   generatedAt: new Date().toISOString(),
+  commit: process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || null,
   origin: ORIGIN,
   assets: outputManifest.length,
   pages: ['index.html', 'main/inicio/index.html', 'perfil/index.html', 'conta/index.html']

@@ -15,6 +15,9 @@
 - Coluna central medida em 486px, igual ao alvo.
 - Diferença média de imagem no ar: 9,12 (desktop 1440x1000).
 - `npm run verify`: `missing=[]`, `ok=true`.
+- Smoke de produção: 6/6 casos verdes, HTTP `200`, 0 erro de página, 0 recurso com falha e 0
+  imagem quebrada.
+- Alias de produção validado byte a byte contra o `index.html` local por SHA-256.
 
 ## Escopo
 

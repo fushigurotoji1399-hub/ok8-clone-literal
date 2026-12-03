@@ -7,7 +7,8 @@
     "capture": "node scripts/capture.mjs",
     "build": "node scripts/build.mjs",
     "serve": "node server.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "smoke:public": "node scripts/smoke-public.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.65.2"
