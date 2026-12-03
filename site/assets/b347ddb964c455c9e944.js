@@ -1,0 +1,1 @@
+(()=>{self.onmessage=async function(i){const{versionUrl:r,applicationKey:l,isFirstTime:c}=i.data;try{const u=new URL(r,self.location.origin).href,p=await fetch(u);if(!p.ok)throw new Error("Network response was not ok");const g=await p.json(),{version:y}=g;y&&self.postMessage({version:y,applicationKey:l,isFirstTime:c})}catch(u){console.error("Fetch error:",u)}}})()
