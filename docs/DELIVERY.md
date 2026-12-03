@@ -18,6 +18,9 @@
 - Smoke de produção: 6/6 casos verdes, HTTP `200`, 0 erro de página, 0 recurso com falha e 0
   imagem quebrada.
 - Alias de produção validado byte a byte contra o `index.html` local por SHA-256.
+- Workflow público verde no GitHub Actions (commit `325ea132983e79c0fddef7eb400138a1450d752a`):
+  `https://github.com/fushigurotoji1399-hub/ok8-clone-literal/actions/runs/47115059664`
+  — 6/6 casos `ok=true`, artefato `smoke-publico` anexado.
 
 ## Escopo
 
